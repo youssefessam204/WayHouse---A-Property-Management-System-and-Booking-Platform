@@ -1,0 +1,9 @@
+# Visual Studio and .NET Core ignored files
+[Bb]in/
+[Oo]bj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+appsettings.Development.json

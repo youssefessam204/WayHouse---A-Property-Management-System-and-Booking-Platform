@@ -1,0 +1,360 @@
+﻿@model WebApplication2.Models.Branch
+@{
+    ViewData["Title"] = "Create Branch";
+}
+
+<style>
+    .create-container {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 0;
+    }
+
+    .create-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        overflow: hidden;
+        max-width: 600px;
+        width: 100%;
+    }
+
+    .create-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 2.5rem;
+        text-align: center;
+        color: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .create-header h1 {
+            font-size: 2rem;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .create-header p {
+            margin: 0.5rem 0 0 0;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+    .create-body {
+        padding: 2.5rem;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 0.5rem;
+        display: flex;
+        align-items: center;
+        font-size: 0.95rem;
+    }
+
+        .form-label i {
+            color: #667eea;
+            margin-right: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+    .form-control {
+        border: 2px solid #e8eaf6;
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s ease;
+        font-size: 1rem;
+    }
+
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .form-control:hover:not(:focus) {
+            border-color: #c5cae9;
+        }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+    .btn-secondary {
+        background: white;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        color: #666;
+        transition: all 0.3s ease;
+    }
+
+        .btn-secondary:hover {
+            background: #f5f5f5;
+            border-color: #bdbdbd;
+            transform: translateY(-2px);
+        }
+
+    .validation-summary {
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        padding: 1rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+    }
+
+    .text-danger {
+        font-size: 0.85rem;
+        margin-top: 0.25rem;
+        display: block;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+
+    .progress-indicator {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 2rem;
+        padding: 0 0.5rem;
+    }
+
+    .progress-step {
+        flex: 1;
+        text-align: center;
+        position: relative;
+    }
+
+        .progress-step::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: #e0e0e0;
+            z-index: -1;
+        }
+
+        .progress-step:last-child::before {
+            display: none;
+        }
+
+    .progress-dot {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #e0e0e0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.5rem;
+        transition: all 0.3s ease;
+        font-size: 0.8rem;
+        color: white;
+    }
+
+    .progress-step.active .progress-dot {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        box-shadow: 0 4px 10px rgba(102, 126, 234, 0.4);
+    }
+
+    .progress-label {
+        font-size: 0.75rem;
+        color: #999;
+        font-weight: 500;
+    }
+
+    .progress-step.active .progress-label {
+        color: #667eea;
+        font-weight: 600;
+    }
+
+    .helper-text {
+        font-size: 0.85rem;
+        color: #757575;
+        margin-top: 0.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+    }
+
+        .helper-text i {
+            font-size: 0.9rem;
+        }
+</style>
+
+<div class="create-container">
+    <div class="create-card">
+        <div class="create-header">
+            <i class="bi bi-building-add" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+            <h1><i class="bi bi-building me-2"></i> Create New Branch</h1>
+            <p>Add a new branch location to your organization</p>
+        </div>
+
+        <div class="create-body">
+            <form method="post" asp-action="Create" id="createForm">
+                <!-- Validation Summary -->
+                <div asp-validation-summary="All" class="text-danger validation-summary"></div>
+
+                <!-- Progress Indicator -->
+                <div class="progress-indicator">
+                    <div class="progress-step active" data-step="1">
+                        <div class="progress-dot">
+                            <i class="bi bi-building-fill"></i>
+                        </div>
+                        <div class="progress-label">Branch Info</div>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <div class="progress-dot">
+                            <i class="bi bi-geo-alt-fill"></i>
+                        </div>
+                        <div class="progress-label">Location</div>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <div class="progress-dot">
+                            <i class="bi bi-telephone-fill"></i>
+                        </div>
+                        <div class="progress-label">Contact</div>
+                    </div>
+                </div>
+
+                <!-- Branch Name -->
+                <div class="form-group">
+                    <label class="form-label" for="BranchName">
+                        <i class="bi bi-building"></i> Branch Name
+                    </label>
+                    <input asp-for="BranchName"
+                           class="form-control"
+                           id="BranchName"
+                           placeholder="e.g., Downtown Branch, Main Office"
+                           data-step="1" />
+                    <span asp-validation-for="BranchName" class="text-danger"></span>
+                    <div class="helper-text">
+                        <i class="bi bi-info-circle"></i>
+                        <span>Enter a unique and descriptive name for this branch</span>
+                    </div>
+                </div>
+
+                <!-- Location -->
+                <div class="form-group">
+                    <label class="form-label" for="Location">
+                        <i class="bi bi-geo-alt-fill"></i> Location
+                    </label>
+                    <input asp-for="Location"
+                           class="form-control"
+                           id="Location"
+                           placeholder="e.g., 123 Main St, City, State ZIP"
+                           data-step="2" />
+                    <span asp-validation-for="Location" class="text-danger"></span>
+                    <div class="helper-text">
+                        <i class="bi bi-info-circle"></i>
+                        <span>Provide the complete address of the branch</span>
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="form-group">
+                    <label class="form-label" for="Phone">
+                        <i class="bi bi-telephone-fill"></i> Phone Number
+                    </label>
+                    <input asp-for="Phone"
+                           class="form-control"
+                           id="Phone"
+                           placeholder="e.g., (555) 123-4567"
+                           data-step="3" />
+                    <span asp-validation-for="Phone" class="text-danger"></span>
+                    <div class="helper-text">
+                        <i class="bi bi-info-circle"></i>
+                        <span>Enter the main contact number for this branch</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <a asp-action="Index" class="btn btn-secondary flex-fill">
+                        <i class="bi bi-arrow-left-circle me-1"></i> Cancel
+                    </a>
+                    <button type="submit" class="btn btn-primary flex-fill" id="submitBtn">
+                        <i class="bi bi-check-circle me-1"></i> Create Branch
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Progress indicator update
+        const inputs = document.querySelectorAll('.form-control[data-step]');
+        const steps = document.querySelectorAll('.progress-step');
+
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                const stepNum = this.getAttribute('data-step');
+                updateProgress(stepNum);
+            });
+
+            input.addEventListener('input', function() {
+                if (this.value.trim() !== '') {
+                    this.style.borderColor = '#4caf50';
+                } else {
+                    this.style.borderColor = '#e8eaf6';
+                }
+            });
+        });
+
+        function updateProgress(stepNum) {
+            steps.forEach(step => {
+                if (parseInt(step.getAttribute('data-step')) === parseInt(stepNum)) {
+                    step.classList.add('active');
+                } else {
+                    step.classList.remove('active');
+                }
+            });
+        }
+
+        // Form submission animation
+        const form = document.getElementById('createForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', function(e) {
+            submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Creating...';
+            submitBtn.disabled = true;
+        });
+
+        // Auto-focus first input
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('BranchName').focus();
+        });
+    </script>
+}
